@@ -129,7 +129,7 @@ def eval_step(config, ddp_model,rank, world_size, dataloader_valid, global_step,
             for i, batch_data in tqdm(enumerate(dataloader_valid), disable=tqdm_disable, total=total_steps):
               batch_data = {k: v.to(rank, non_blocking=True) for k, v in batch_data.items()}
               loss, metrics = validation_step(ddp_model.module, batch_data, i, global_step, rank)
-            loss_list.append(loss)
+              loss_list.append(loss)
             
             metric_values = metrics.compute()
             logged_metrics = {f"{key}": value.item() for key, value in metric_values.items()}
